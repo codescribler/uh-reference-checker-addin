@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<title>UH Reference Checker</title>
+<!-- Office.js — provided by Microsoft -->
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" defer></script>
+<!-- Shared engine + this task pane's UI logic -->
+<script src="engine.js" defer></script>
+<script src="taskpane.js" defer></script>
+<link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div class="logo">R</div>
+    <div>
+      <div class="title">UH Reference Checker</div>
+      <div class="subtitle">APA 7th · School of Health and Social Work</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ─── Step 1: Idle / scan ─── -->
+  <section id="step-idle">
+    <p class="explain">
+      Scan the references in your document, see exactly what's wrong, and
+      apply fixes one at a time or all at once — with italics and hanging
+      indents kept intact.
+    </p>
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-check-selection">
+        Check selected paragraphs
+      </button>
+      <button class="btn btn-secondary" id="btn-check-document">
+        Scan whole document
+      </button>
+    </div>
+    <p class="hint">
+      <strong>Tip:</strong> Highlight just your reference list before clicking
+      <em>Check selected paragraphs</em>. The whole-document scan tries to
+      find a "References" heading automatically.
+    </p>
+  </section>
+
+  <!-- ─── Step 2: Scanning ─── -->
+  <section id="step-scanning" class="hidden">
+    <div class="spinner"></div>
+    <p class="loading-text" id="scanning-text">Reading paragraphs…</p>
+  </section>
+
+  <!-- ─── Step 3: Results ─── -->
+  <section id="step-results" class="hidden">
+    <div class="results-header">
+      <div class="results-summary" id="results-summary"></div>
+      <div class="results-actions">
+        <button class="btn btn-success" id="btn-apply-all" disabled>
+          Apply all fixes
+        </button>
+        <button class="btn btn-secondary btn-small" id="btn-rescan">
+          ↻ Rescan
+        </button>
+      </div>
+    </div>
+    <div id="results-list"></div>
+  </section>
+
+  <!-- ─── Step 4: Error fallback ─── -->
+  <section id="step-error" class="hidden">
+    <p class="error-banner" id="error-text"></p>
+    <button class="btn btn-secondary" id="btn-error-back">← Back</button>
+  </section>
+</main>
+
+<footer>
+  <small>
+    Refs are matched against the
+    <em>School of Health and Social Work Referencing Guidelines 2020–21</em>.
+    <a href="#" id="footer-info">About</a>
+  </small>
+</footer>
+
+</body>
+</html>

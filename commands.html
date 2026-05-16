@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UH Reference Checker — Commands</title>
+<!--
+  The manifest's <FunctionFile> must point at a hosted HTML file. This file
+  is loaded silently by Office at start-up to register any ExecuteFunction
+  ribbon commands. Our add-in currently uses only a ShowTaskpane action, so
+  this file is a placeholder — but it MUST exist and load Office.js, or the
+  ribbon button will fail to wire up at install time.
+-->
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script>
+  Office.onReady(() => {
+    // No commands to register. The ribbon button uses ShowTaskpane directly.
+  });
+</script>
+</head>
+<body>
+<!-- intentionally empty -->
+</body>
+</html>

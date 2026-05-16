@@ -1,0 +1,237 @@
+/* UH Reference Checker — task pane styles. Tuned for a narrow Word task
+   pane (typically 320–500px wide) and the Office UI fabric look. */
+
+:root {
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --surface-alt: #F4F3EF;
+  --border: #E2E0D8;
+  --border-focus: #1A3A5C;
+  --text: #1C1C1A;
+  --text-muted: #6B6963;
+  --accent: #1A3A5C;
+  --accent-light: #E8EEF4;
+  --accent-hover: #0F2A45;
+  --success: #2D6A4F;
+  --success-bg: #ECF5F0;
+  --warning: #B45309;
+  --warning-bg: #FEF3E2;
+  --error: #9B2C2C;
+  --error-bg: #FDE8E8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px;
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-row { display: flex; align-items: center; gap: 10px; }
+.logo {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700; font-size: 15px;
+  flex-shrink: 0;
+}
+.title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+.subtitle { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+main { padding: 14px; }
+
+.explain {
+  font-size: 12.5px; line-height: 1.55; color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.hint {
+  font-size: 11.5px; line-height: 1.55; color: var(--text-muted);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--accent-light); border-radius: 6px;
+}
+.hint strong { color: var(--accent); }
+
+.actions { display: flex; flex-direction: column; gap: 8px; }
+
+.btn {
+  border: none; border-radius: 6px; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  padding: 9px 14px; transition: background 0.15s, color 0.15s;
+  text-align: center;
+}
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-secondary {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover:not(:disabled) { background: var(--surface-alt); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover:not(:disabled) { background: #235640; }
+.btn-small { padding: 5px 10px; font-size: 11.5px; }
+
+/* ── Scanning state ── */
+#step-scanning { text-align: center; padding: 40px 16px; }
+.spinner {
+  width: 28px; height: 28px;
+  border: 3px solid var(--surface-alt);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: var(--text-muted); font-size: 12.5px; }
+
+/* ── Results state ── */
+.results-header {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 14px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.results-summary { font-size: 13px; line-height: 1.55; }
+.results-summary .stat { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; }
+.results-summary .stat-num { font-weight: 700; font-size: 14px; }
+.results-summary .stat.ok .stat-num { color: var(--success); }
+.results-summary .stat.warn .stat-num { color: var(--warning); }
+.results-summary .stat.err .stat-num { color: var(--error); }
+.results-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ── Reference card ── */
+.ref-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.ref-card.error { border-color: #F5C2C7; }
+.ref-card.warning { border-color: #FDE4B0; }
+.ref-card.applied { border-color: #C8E0D3; background: var(--success-bg); }
+
+.ref-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
+}
+.ref-card-badges { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 1px 7px; border-radius: 10px;
+  font-size: 11px; font-weight: 600;
+}
+.badge-ok { background: var(--success-bg); color: var(--success); }
+.badge-warn { background: var(--warning-bg); color: var(--warning); }
+.badge-err { background: var(--error-bg); color: var(--error); }
+.badge-type {
+  font-family: 'Consolas', 'JetBrains Mono', monospace; font-size: 10px;
+  color: var(--text-muted); padding: 1px 5px;
+  background: var(--surface-alt); border-radius: 3px;
+}
+.badge-ref-num {
+  font-size: 11px; color: var(--text-muted); font-weight: 600;
+}
+
+.ref-original {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12.5px; line-height: 1.55;
+  padding: 8px 10px;
+  background: var(--surface-alt);
+  border-radius: 4px;
+  word-break: break-word;
+  user-select: text;
+  margin-bottom: 8px;
+}
+.ref-original mark {
+  background: #FFD2D2; color: var(--error);
+  padding: 1px 2px; border-radius: 2px;
+  text-decoration: underline wavy var(--error);
+  text-underline-offset: 2px;
+}
+.ref-original i, .ref-original em { font-style: italic; }
+.ref-original a { color: var(--accent); word-break: break-all; }
+
+.ref-fixed {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12.5px; line-height: 1.55;
+  padding: 8px 10px;
+  background: var(--success-bg);
+  border: 1px solid #C8E0D3;
+  border-radius: 4px;
+  word-break: break-word;
+  user-select: text;
+  margin-bottom: 8px;
+}
+.ref-fixed i, .ref-fixed em { font-style: italic; }
+.ref-fixed a { color: var(--accent); word-break: break-all; }
+
+.section-label {
+  font-size: 10px; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin: 2px 0 4px;
+}
+
+.fixes-applied {
+  font-size: 11.5px; line-height: 1.6; color: var(--success);
+  padding: 7px 10px; background: var(--success-bg); border-radius: 4px;
+  margin-bottom: 8px;
+}
+.fixes-applied .fix-line { display: flex; gap: 5px; align-items: flex-start; }
+.fixes-applied .fix-line::before { content: '✓'; font-weight: 700; flex-shrink: 0; }
+
+.no-changes {
+  font-size: 11.5px; color: var(--text-muted); font-style: italic;
+  padding: 6px 10px; background: var(--surface-alt); border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.issues-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+.issue-item {
+  display: flex; gap: 6px; align-items: flex-start;
+  padding: 6px 9px; border-radius: 4px;
+  font-size: 11.5px; line-height: 1.5;
+}
+.issue-item.error { background: var(--error-bg); color: var(--error); }
+.issue-item.warning { background: var(--warning-bg); color: var(--warning); }
+.issue-item.info { background: var(--accent-light); color: var(--accent); }
+.issue-icon { font-weight: 700; flex-shrink: 0; }
+.issue-rule { font-size: 10px; opacity: 0.8; font-family: 'Consolas', monospace; margin-top: 1px; }
+.issue-suggestion { font-style: italic; margin-top: 2px; }
+
+.ref-card-actions {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* ── Error state ── */
+.error-banner {
+  padding: 12px 14px; background: var(--error-bg); color: var(--error);
+  border-radius: 6px; line-height: 1.55; font-size: 13px; margin-bottom: 12px;
+}
+
+/* ── Footer ── */
+footer {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+footer a { color: var(--accent); }
+
+.hidden { display: none !important; }
