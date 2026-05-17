@@ -35,7 +35,26 @@ The engine handles, among others:
 
 ## Installation
 
-Word add-ins need to be **hosted on an HTTPS URL** for Word to load them. The recommended free option is **GitHub Pages**.
+### Quickest path — Windows installer (Word desktop)
+
+1. Download **[install.bat](https://codescribler.github.io/uh-reference-checker-addin/install.bat)**.
+2. Right-click → **Run as administrator**.
+3. When prompted, accept the UAC elevation.
+4. Close and reopen Word.
+5. **Insert → Add-ins → More Add-ins → SHARED FOLDER** tab → pick **UH Reference Checker** → **Add**.
+
+The installer creates a tiny SMB share at `\\YOUR-PC\UHReferenceCheckerAddin` containing only `manifest.xml`, registers it as a Trusted Catalog under `HKCU\Software\Microsoft\Office\16.0\WEF\TrustedCatalogs`, and downloads the manifest from this GitHub Pages site. To remove everything later: download **[uninstall.ps1](https://codescribler.github.io/uh-reference-checker-addin/uninstall.ps1)** and run it from an elevated PowerShell.
+
+### Word for the web (no install needed)
+
+1. Open https://word.cloud.microsoft and any document.
+2. **Insert → Add-ins → Upload My Add-in** → select [manifest.xml](https://codescribler.github.io/uh-reference-checker-addin/manifest.xml).
+
+---
+
+### Hosting your own copy
+
+Word add-ins need to be **hosted on an HTTPS URL** for Word to load them. This add-in is already hosted at https://codescribler.github.io/uh-reference-checker-addin/ — but if you want to fork and host your own:
 
 ### Step 1 — Publish to GitHub Pages
 
